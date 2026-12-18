@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>拉米精靈體 · 試字工房</title>
-<meta name="description" content="即時試用拉米精靈體，自訂筆畫粗細和圓角，下載固定樣式 TTF。">
+<meta name="description" content="輸入中文，看看它變成注音方塊字的樣子。可以做貼圖、查注音對照表，也能下載字型免費商用。">
+<link rel="canonical" href="https://lami.lemigame.com/font/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="拉米：程式與咖啡">
+<meta property="og:url" content="https://lami.lemigame.com/font/">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="拉米精靈體 Lami Elf Font｜線上試字">
+<meta property="og:description" content="輸入中文，看看它變成注音方塊字的樣子。可以做貼圖、查注音對照表，也能下載字型免費商用。">
+<meta property="og:image" content="https://lami.lemigame.com/font/lami-elf-share.png">
+<meta property="og:image:alt" content="星空下的拉米與「拉米精靈體」五個字的方塊字形">
+<meta name="twitter:title" content="拉米精靈體 Lami Elf Font｜線上試字">
+<meta name="twitter:description" content="輸入中文，看看它變成注音方塊字的樣子。可以做貼圖、查注音對照表，也能下載字型免費商用。">
+<meta name="twitter:image" content="https://lami.lemigame.com/font/lami-elf-share.png">
+<meta name="twitter:image:alt" content="星空下的拉米與「拉米精靈體」五個字的方塊字形">
+
 <style>
 :root{color-scheme:light;--ink:#123a48;--deep:#093743;--teal:#106b78;--soft:#edf6f5;--paper:#f8fdfb;--line:#d4e6e2;--accent:#ffdd91}
 *{box-sizing:border-box}body{margin:0;background:#edf5f3;color:var(--ink);font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif}
@@ -82,7 +100,12 @@ body:after{background-image:linear-gradient(transparent 0 290px,#071e39 760px),u
 @media(max-width:1780px){body:after{background-size:100% 100%,1080px auto;background-position:center,right -130px top;background-image:linear-gradient(transparent 0 245px,#071e39 602px),url(sky.png);mask-image:linear-gradient(to left,black 0 340px,transparent 740px)}}
 @media(max-width:1550px){body:after{background-size:100% 100%,740px auto;background-position:center,right -34px top -51px;background-image:linear-gradient(transparent 0 130px,#071e39 360px),url(sky.png);mask-image:linear-gradient(to left,black 0 255px,transparent 630px)}}
 @media(max-width:660px){body:after{background-size:100% 100%,470px auto;background-position:center,right -62px top -23px;background-image:linear-gradient(transparent 0 90px,#071e39 235px),url(sky.png);mask-image:linear-gradient(to left,black 0 125px,transparent 340px)}.steamPromo{background-position:center,-48px center}}
-.readings{font-size:14px;margin:7px 0;color:#205c86}.readings summary{cursor:pointer}.readings button,#readingList select{background:white;color:#135787;border:1px solid #99bdd7;border-radius:6px;padding:5px;cursor:pointer;font:inherit}.readings small{display:block;margin-top:6px}#readingList{display:flex;gap:8px;flex-wrap:wrap;max-height:208px;overflow:auto;margin:8px 0}#readingList label{display:grid;justify-items:center;gap:3px}#readingList span{padding:6px;font-weight:400}</style>
+.readings{font-size:14px;margin:7px 0;color:#205c86}.readings summary{cursor:pointer}.readings button,#readingList select{background:white;color:#135787;border:1px solid #99bdd7;border-radius:6px;padding:5px;cursor:pointer;font:inherit}.readings small{display:block;margin-top:6px}#readingList{display:flex;gap:8px;flex-wrap:wrap;max-height:208px;overflow:auto;margin:8px 0}#readingList label{display:grid;justify-items:center;gap:3px}#readingList span{padding:6px;font-weight:400}.chart-link{color:#006898;font-size:14px;text-underline-offset:3px}
+#zhuyin{scroll-margin-top:16px}
+#zhuyin img{display:block;width:100%;height:auto;border-radius:16px}
+#zhuyin>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 4px;font-size:15px}
+#zhuyin a{color:white;text-underline-offset:4px}
+</style>
 </head>
 <body>
 <header><div class="hero"><a href="/" aria-label="回官網"><img src="logo.png" alt="Lami"></a><div><h1>拉米精靈體</h1><span>Lami Elf Font</span></div></div></header>
@@ -98,6 +121,7 @@ body:after{background-image:linear-gradient(transparent 0 290px,#071e39 760px),u
 <p class="notice small" id="missing" role="status"></p>
 </section><section class="controls" aria-labelledby="style-title"><h2 id="style-title">調整字形</h2><div class="small">獨立聲調 · 一、二、三、四、輕聲</div>
 <div class="tones" id="tones" aria-label="獨立聲調"></div>
+<a class="chart-link" href="#zhuyin">查看注音對照表 ↓</a>
 
 <div class="axis"><label for="weight">筆畫粗細 <output id="wv" for="weight">0</output></label><input type="range" id="weight" min="-24" max="18" value="0"><div class="ends small"><span>細</span><span>粗</span></div></div>
 <div class="axis"><label for="radius">邊角圓弧 <output id="rv" for="radius">24</output></label><input type="range" id="radius" min="0" max="48" value="24"><div class="ends small"><span>方角</span><span>圓角</span></div></div>
@@ -129,6 +153,10 @@ body:after{background-image:linear-gradient(transparent 0 290px,#071e39 760px),u
 </article>
 </section>
 
+<section class="flyers" id="zhuyin" aria-label="注音對照表">
+  <a href="lami-elf-zhuyin.png" target="_blank" rel="noopener"><img src="lami-elf-zhuyin.png" width="1200" height="1155" loading="lazy" alt="拉米精靈體注音對照表，含 37 個注音符號與 5 個聲調，點開看大圖"></a>
+  <div><a href="lami-elf-zhuyin.png" download>下載注音對照表（PNG）</a><a href="#words">回到試字 ↑</a></div>
+</section>
 <section class="flyers" aria-labelledby="flyer-title"><div class="flyer-panel">
 <h2 id="flyer-title">咖啡廳傳單</h2>
 <p>點開傳單，試試看你能讀出哪些字。掃描圖上的 QR Code 就能前往 Steam 商店。</p>
