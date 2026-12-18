@@ -17,3 +17,5 @@ https://lami.lemigame.com/font/
 
 五、第三方資料
 讀音資料取自 Unicode Unihan，依隨附的 Unicode License v3 提供。原始資料的權利與義務依該授權辦理。
+
+教育部《國語辭典簡編本》2014 版（20260929）用於字音核對。https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/dict_concised_download.html （CC BY-ND 3.0 TW）。補充參考數位發展部「CNS11643中文標準交換碼全字庫」2026，依政府資料開放授權條款第1版使用。https://data.gov.tw/dataset/5961 https://data.gov.tw/license
